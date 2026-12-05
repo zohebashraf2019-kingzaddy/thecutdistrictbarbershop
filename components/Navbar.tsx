@@ -7,16 +7,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { BUSINESS } from "@/lib/business-config";
 import { InstagramIcon } from "./Icons";
-
-export const NAV_LINKS = [
-  { href: "/#home", label: "Home" },
-  { href: "/#experience", label: "The Experience" },
-  { href: "/#services", label: "Services" },
-  { href: "/#barbers", label: "Our Barbers" },
-  { href: "/#gallery", label: "Gallery" },
-  { href: "/#reviews", label: "Reviews" },
-  { href: "/#contact", label: "Contact" },
-];
+import { NAV_LINKS } from "@/lib/navigation";
 
 /** Sticky nav – switches light/dark with the current cinematic scene (html[data-nav]). */
 export default function Navbar() {

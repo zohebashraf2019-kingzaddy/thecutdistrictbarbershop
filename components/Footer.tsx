@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { BUSINESS, fullAddress, SERVICES, directionsUrl } from "@/lib/business-config";
-import { NAV_LINKS } from "./Navbar";
+import { NAV_LINKS } from "@/lib/navigation";
 import { FacebookIcon, InstagramIcon } from "./Icons";
 
 export default function Footer() {
