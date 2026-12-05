@@ -200,7 +200,7 @@ export const BARBERS: Barber[] = [
     bio: null, // add Steven's bio when he provides it
     specialties: null, // e.g. ["Skin fades", "Beard sculpting"] – confirm with Steven
     experience: null,
-    portrait: null, // drop /images/barbers/steven.webp here when available
+    portrait: "/images/barbers/steven-garcia.webp",
     bookingUrl: "https://steven-garcia-105732.square.site/",
     availability: "Books through Square",
     demo: false,

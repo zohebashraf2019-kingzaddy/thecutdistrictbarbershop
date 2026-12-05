@@ -20,7 +20,7 @@ export default function BarberProfiles() {
             <article key={b.id} className="grid grid-cols-1 overflow-hidden border border-cream/10 bg-charcoal md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
               <div className="relative min-h-[320px] bg-ink md:min-h-[420px]">
                 {b.portrait ? (
-                  <Image src={b.portrait} alt={`${b.name}, barber at The Cut District`} fill sizes="(min-width:768px) 30vw, 100vw" className="object-cover" />
+                  <Image src={b.portrait} alt={`${b.name}, barber at The Cut District`} fill sizes="(min-width:768px) 30vw, 100vw" className="object-cover object-[50%_18%]" />
                 ) : (
                   <div className="flex absolute inset-0 items-center justify-center font-display text-8xl text-gold/30">
                     {b.name
