@@ -1,4 +1,4 @@
-import CinematicExperience from "@/components/CinematicExperience";
+import Hero from "@/components/Hero";
 import Experience from "@/components/Experience";
 import Services from "@/components/Services";
 import BarberProfiles from "@/components/BarberProfiles";
@@ -10,7 +10,7 @@ import Contact from "@/components/Contact";
 export default function Home() {
   return (
     <>
-      <CinematicExperience />
+      <Hero />
       <Experience />
       <Services />
       <BarberProfiles />

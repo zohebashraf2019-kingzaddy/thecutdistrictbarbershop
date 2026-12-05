@@ -167,7 +167,7 @@ export default function BookingSystem() {
                     setDate(d.date);
                     setTime(null);
                   }}
-                  className={`border p-3 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
+                  className={`border p-3 text-center disabled:cursor-not-allowed disabled:opacity-30 ${
                     date === d.date ? "border-gold bg-gold text-ink" : "border-cream/15 text-cream hover:border-gold/60"
                   }`}
                 >
@@ -189,7 +189,7 @@ export default function BookingSystem() {
                   type="button"
                   disabled={!s.available}
                   onClick={() => setTime(s.time)}
-                  className={`border px-2 py-3 text-sm transition-colors disabled:cursor-not-allowed disabled:line-through disabled:opacity-25 ${
+                  className={`border px-2 py-3 text-sm disabled:cursor-not-allowed disabled:line-through disabled:opacity-25 ${
                     time === s.time ? "border-gold bg-gold text-ink" : "border-cream/15 text-cream hover:border-gold/60"
                   }`}
                 >
@@ -326,7 +326,7 @@ export default function BookingSystem() {
             </button>
           ) : (
             <button type="button" disabled={!agree || submitting} onClick={confirm} className="btn-gold disabled:cursor-not-allowed disabled:opacity-40">
-              {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+              {submitting ? <Loader2 className="h-4 w-4" /> : <Check className="h-4 w-4" />}
               {provider.isLive ? "Confirm booking" : "Confirm demo booking"}
             </button>
           )}
@@ -361,7 +361,7 @@ function Choice({ active, onClick, children }: { active: boolean; onClick: () =>
           onClick();
         }
       }}
-      className={`cursor-pointer border p-5 text-left transition-colors ${active ? "border-gold bg-gold/10" : "border-cream/12 hover:border-gold/50"}`}
+      className={`cursor-pointer border p-5 text-left ${active ? "border-gold bg-gold/10" : "border-cream/12 hover:border-gold/50"}`}
     >
       {children}
     </div>

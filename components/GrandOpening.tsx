@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { BUSINESS } from "@/lib/business-config";
 import { InstagramIcon } from "./Icons";
 import LeadForm from "./LeadForm";
-import Reveal from "./Reveal";
 
 function useCountdown(iso: string | null) {
   const [now, setNow] = useState<number | null>(null);
@@ -28,21 +27,21 @@ function useCountdown(iso: string | null) {
 export default function GrandOpening() {
   const cd = useCountdown(BUSINESS.openingDate);
   return (
-    <Reveal as="section" id="opening" className="relative overflow-hidden bg-walnut py-28 md:py-36">
+    <section id="opening" className="relative overflow-hidden bg-walnut py-28 md:py-36">
       <div className="pointer-events-none absolute -right-40 top-1/2 h-[720px] w-[720px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(201,154,69,0.18),transparent_65%)]" />
       <div className="relative mx-auto grid grid-cols-1 max-w-[1400px] items-center gap-14 px-6 md:px-10 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="eyebrow" data-reveal>
+          <p className="eyebrow">
             <span className="h-px w-8 bg-gold" /> Grand opening · {BUSINESS.status}
           </p>
-          <h2 className="section-title mt-6" data-reveal>
+          <h2 className="section-title mt-6">
             A new standard <span className="font-serif normal-case italic text-gold">is coming.</span>
           </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/70" data-reveal>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/70">
             The Cut District Barbershop is bringing a new level of craftsmanship, culture and confidence to the community.
           </p>
 
-          <div className="mt-10" data-reveal>
+          <div className="mt-10">
             {cd ? (
               <div className="grid max-w-lg grid-cols-4 gap-px bg-gold/30" aria-label="Countdown to opening">
                 {(
@@ -67,7 +66,7 @@ export default function GrandOpening() {
           </div>
 
           {BUSINESS.promotion && (
-            <div className="mt-8 max-w-lg border border-gold/50 p-6" data-reveal>
+            <div className="mt-8 max-w-lg border border-gold/50 p-6">
               <p className="text-[11px] uppercase tracking-[0.3em] text-gold">Opening offer</p>
               <p className="mt-2 font-condensed text-2xl uppercase text-cream">{BUSINESS.promotion.title}</p>
               <p className="mt-2 text-sm text-cream/65">{BUSINESS.promotion.details}</p>
@@ -75,7 +74,7 @@ export default function GrandOpening() {
           )}
         </div>
 
-        <div className="border border-cream/10 bg-ink/60 p-8 backdrop-blur md:p-10" data-reveal>
+        <div className="border border-cream/10 bg-ink/60 p-8 backdrop-blur md:p-10">
           <div className="flex items-center gap-4">
             <Image src="/branding/logo-badge-512.png" alt="" width={56} height={56} className="h-14 w-14" />
             <div>
@@ -91,6 +90,6 @@ export default function GrandOpening() {
           </a>
         </div>
       </div>
-    </Reveal>
+    </section>
   );
 }

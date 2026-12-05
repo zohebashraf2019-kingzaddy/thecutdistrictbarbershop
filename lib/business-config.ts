@@ -184,7 +184,6 @@ export type Barber = {
   specialties: string[] | null;
   experience: string | null;
   portrait: string | null;
-  video: { src: string; poster: string } | null;
   /** external booking link (Square, Booksy…) – used until the shop's own provider is connected */
   bookingUrl: string | null;
   availability: string;
@@ -202,7 +201,6 @@ export const BARBERS: Barber[] = [
     specialties: null, // e.g. ["Skin fades", "Beard sculpting"] – confirm with Steven
     experience: null,
     portrait: null, // drop /images/barbers/steven.webp here when available
-    video: { src: "/video/steven-garcia-promo.mp4", poster: "/video/steven-garcia-promo-poster.jpg" },
     bookingUrl: "https://steven-garcia-105732.square.site/",
     availability: "Books through Square",
     demo: false,
@@ -232,13 +230,3 @@ export const GALLERY: GalleryItem[] = [
   { src: "/images/gallery/hairline-detail.webp", alt: "Close-up of a precise hairline line-up in progress", category: "Classic", w: 1084, h: 934 },
 ];
 
-/* ─────────────── Optional rendered image sequence ───────────────
- * If you render real frames (e.g. 3D / AI video exported to WebP),
- * put them in /public/animations/sequence/frame_0001.webp … and set
- * enabled: true. The SVG illustrated stage is used otherwise.
- */
-export const SCROLL_SEQUENCE = {
-  enabled: false,
-  frameCount: 240,
-  frame: (i: number) => `/animations/sequence/frame_${String(i + 1).padStart(4, "0")}.webp`,
-};

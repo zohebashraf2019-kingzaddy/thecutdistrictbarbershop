@@ -1,29 +1,28 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { BARBERS, BUSINESS, HIRING } from "@/lib/business-config";
 import { InstagramIcon } from "./Icons";
-import Reveal from "./Reveal";
-import PromoVideo from "./PromoVideo";
 
 export default function BarberProfiles() {
   return (
-    <Reveal as="section" id="barbers" className="grain relative bg-ink py-28 md:py-36">
+    <section id="barbers" className="grain relative bg-ink py-28 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <p className="eyebrow" data-reveal>
+        <p className="eyebrow">
           <span className="h-px w-8 bg-gold" /> Our Barbers
         </p>
-        <h2 className="section-title mt-6" data-reveal>
+        <h2 className="section-title mt-6">
           The artists <span className="font-serif normal-case italic text-gold">behind the chair.</span>
         </h2>
 
         <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
           {BARBERS.map((b) => (
-            <article key={b.id} className="grid grid-cols-1 overflow-hidden border border-cream/10 bg-charcoal md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" data-reveal>
-              <div className="relative min-h-[420px] bg-ink">
-                {b.video ? (
-                  <PromoVideo src={b.video.src} poster={b.video.poster} label={`${b.name} – cut in progress`} />
+            <article key={b.id} className="grid grid-cols-1 overflow-hidden border border-cream/10 bg-charcoal md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+              <div className="relative min-h-[320px] bg-ink md:min-h-[420px]">
+                {b.portrait ? (
+                  <Image src={b.portrait} alt={`${b.name}, barber at The Cut District`} fill sizes="(min-width:768px) 30vw, 100vw" className="object-cover" />
                 ) : (
-                  <div className="flex h-full items-center justify-center font-display text-8xl text-gold/30">
+                  <div className="flex absolute inset-0 items-center justify-center font-display text-8xl text-gold/30">
                     {b.name
                       .split(" ")
                       .map((p) => p[0])
@@ -77,7 +76,7 @@ export default function BarberProfiles() {
           ))}
 
           {HIRING.open && (
-            <article className="relative flex flex-col justify-between border border-dashed border-gold/40 p-8 md:p-10" data-reveal>
+            <article className="relative flex flex-col justify-between border border-dashed border-gold/40 p-8 md:p-10">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.3em] text-gold">Now hiring</p>
                 <h3 className="mt-4 font-display text-5xl uppercase leading-none text-cream">
@@ -96,13 +95,13 @@ export default function BarberProfiles() {
           )}
         </div>
 
-        <p className="mt-10 text-sm text-cream/45" data-reveal>
+        <p className="mt-10 text-sm text-cream/45">
           More of the team will be introduced before opening.{" "}
           <Link href="/booking" className="text-gold underline-offset-4 hover:underline">
             Choose your preferred barber when booking →
           </Link>
         </p>
       </div>
-    </Reveal>
+    </section>
   );
 }

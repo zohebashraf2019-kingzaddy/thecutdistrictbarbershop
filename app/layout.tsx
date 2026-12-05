@@ -5,7 +5,6 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
-import SmoothScroll from "@/components/SmoothScroll";
 import { BARBERS, BUSINESS, SERVICES, SITE_URL } from "@/lib/business-config";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
@@ -70,13 +69,12 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-nav="light" className={`${anton.variable} ${oswald.variable} ${playfair.variable} ${inter.variable}`}>
+    <html lang="en" className={`${anton.variable} ${oswald.variable} ${playfair.variable} ${inter.variable}`}>
       <body className="bg-ink text-cream">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">
           Skip to content
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <SmoothScroll />
         <Navbar />
         <main id="main">{children}</main>
         <Footer />

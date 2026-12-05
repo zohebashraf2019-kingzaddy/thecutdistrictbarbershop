@@ -79,7 +79,7 @@ export default function LeadForm({ kind }: { kind: Kind }) {
         </label>
       )}
       <button type="submit" disabled={state === "sending"} className="btn-gold sm:col-span-2">
-        {state === "sending" && <Loader2 className="h-4 w-4 animate-spin" />}
+        {state === "sending" && <Loader2 className="h-4 w-4" />}
         {kind === "opening" ? "Get early access" : "Send message"}
       </button>
       {state === "offline" && (

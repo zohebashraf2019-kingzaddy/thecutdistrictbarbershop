@@ -3,7 +3,6 @@ import { Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { BUSINESS, directionsUrl, fullAddress, mapEmbedUrl } from "@/lib/business-config";
 import { FacebookIcon, InstagramIcon } from "./Icons";
 import LeadForm from "./LeadForm";
-import Reveal from "./Reveal";
 
 export default function Contact({ standalone = false }: { standalone?: boolean }) {
   const rows = [
@@ -13,16 +12,16 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
     { icon: Clock, label: "Hours", value: BUSINESS.hours ? "See below" : `Announced before opening · ${BUSINESS.openingLabel}`, href: null },
   ];
   return (
-    <Reveal as="section" id="contact" className={`relative bg-charcoal ${standalone ? "pb-28 pt-36" : "py-28 md:py-36"}`}>
+    <section id="contact" className={`relative bg-charcoal ${standalone ? "pb-28 pt-36" : "py-28 md:py-36"}`}>
       <div className="mx-auto grid grid-cols-1 max-w-[1400px] gap-14 px-6 md:px-10 lg:grid-cols-2">
         <div>
-          <p className="eyebrow" data-reveal>
+          <p className="eyebrow">
             <span className="h-px w-8 bg-gold" /> Contact &amp; location
           </p>
-          <h2 className="section-title mt-6" data-reveal>
+          <h2 className="section-title mt-6">
             Find the <span className="font-serif normal-case italic text-gold">District.</span>
           </h2>
-          <ul className="mt-10 divide-y divide-cream/10 border-y border-cream/10" data-reveal>
+          <ul className="mt-10 divide-y divide-cream/10 border-y border-cream/10">
             {rows.map(({ icon: Icon, label, value, href }) => (
               <li key={label} className="flex items-start gap-4 py-5">
                 <Icon className="mt-0.5 h-5 w-5 text-gold" />
@@ -39,7 +38,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap gap-3" data-reveal>
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/booking" className="btn-gold">
               Book Appointment
             </Link>
@@ -56,7 +55,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
             )}
           </div>
         </div>
-        <div className="flex flex-col gap-6" data-reveal>
+        <div className="flex flex-col gap-6">
           <div className="relative aspect-[16/10] overflow-hidden border border-cream/10 bg-ink">
             <iframe
               title={`Google Map – ${fullAddress()}`}
@@ -72,6 +71,6 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
           </div>
         </div>
       </div>
-    </Reveal>
+    </section>
   );
 }

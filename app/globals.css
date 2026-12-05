@@ -27,14 +27,6 @@ body {
   overflow-x: hidden;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
 ::selection {
   background: #c99a45;
   color: #080808;
@@ -57,13 +49,13 @@ html.lenis body {
 
 @layer components {
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 bg-gold px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+    @apply inline-flex items-center justify-center gap-2 bg-gold px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.22em] text-ink hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
   }
   .btn-outline-dark {
-    @apply inline-flex items-center justify-center gap-2 border border-ink/80 px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:bg-ink hover:text-cream;
+    @apply inline-flex items-center justify-center gap-2 border border-ink/80 px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.22em] text-ink hover:bg-ink hover:text-cream;
   }
   .btn-outline-light {
-    @apply inline-flex items-center justify-center gap-2 border border-cream/40 px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.22em] text-cream transition-colors duration-300 hover:border-gold hover:text-gold;
+    @apply inline-flex items-center justify-center gap-2 border border-cream/40 px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.22em] text-cream hover:border-gold hover:text-gold;
   }
   .eyebrow {
     @apply flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.35em] text-gold;
@@ -79,40 +71,5 @@ html.lenis body {
   }
   .demo-badge {
     @apply inline-flex items-center gap-2 border border-gold/40 bg-gold/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-gold;
-  }
-}
-
-.scroll-line {
-  display: block;
-  width: 1px;
-  height: 46px;
-  background: linear-gradient(to bottom, rgba(8, 8, 8, 0.6), transparent);
-  animation: scrollLine 1.8s ease-in-out infinite;
-  transform-origin: top;
-}
-@keyframes scrollLine {
-  0% {
-    transform: scaleY(0);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-  100% {
-    transform: scaleY(1);
-    opacity: 0;
-  }
-}
-
-/* reveal-on-scroll (driven by GSAP; visible by default without JS) */
-.reveal {
-  will-change: transform, opacity;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
   }
 }

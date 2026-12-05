@@ -9,49 +9,31 @@ import { BUSINESS } from "@/lib/business-config";
 import { InstagramIcon } from "./Icons";
 import { NAV_LINKS } from "@/lib/navigation";
 
-/** Sticky nav – switches light/dark with the current cinematic scene (html[data-nav]). */
+/** Sticky nav – transparent at the top, solid black once you scroll. */
 export default function Navbar() {
   const pathname = usePathname();
-  const [theme, setTheme] = useState<"light" | "dark">(pathname === "/" ? "light" : "dark");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const html = document.documentElement;
-    if (pathname !== "/") html.dataset.nav = "dark";
-    const read = () => setTheme(html.dataset.nav === "light" ? "light" : "dark");
-    read();
-    const mo = new MutationObserver(read);
-    mo.observe(html, { attributes: true, attributeFilter: ["data-nav"] });
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      mo.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [pathname]);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const light = theme === "light" && !open;
-  const text = light ? "text-ink" : "text-cream";
-  const bg = open
-    ? "bg-ink"
-    : scrolled
-      ? light
-        ? "bg-[#F7EFE2]/70 backdrop-blur-md"
-        : "bg-ink/70 backdrop-blur-md border-b border-cream/5"
-      : "bg-transparent";
+  const bg = open || scrolled ? "bg-ink/95 border-b border-cream/10" : "bg-ink";
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${bg}`}>
-      <nav className={`mx-auto flex h-[72px] max-w-[1500px] items-center justify-between px-5 md:px-8 ${text}`} aria-label="Main">
+    <header className={`fixed inset-x-0 top-0 z-50 ${bg}`}>
+      <nav className={`mx-auto flex h-[72px] max-w-[1500px] items-center justify-between px-5 md:px-8 text-cream`} aria-label="Main">
         <Link href="/" className="flex items-center gap-3" aria-label={`${BUSINESS.name} – home`}>
           <Image src="/branding/logo-badge-512.png" alt="" width={48} height={48} priority className="h-11 w-11" />
           <span className="hidden font-display text-[15px] uppercase leading-none tracking-wide sm:block">
             The Cut District
-            <span className={`block font-sans text-[9px] font-semibold tracking-[0.35em] ${light ? "text-gold-deep" : "text-gold"}`}>
+            <span className={"block font-sans text-[9px] font-semibold tracking-[0.35em] text-gold"}>
               Barbershop
             </span>
           </span>
@@ -60,9 +42,9 @@ export default function Navbar() {
         <ul className="hidden items-center gap-7 xl:flex">
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="group relative text-[11px] font-medium uppercase tracking-[0.2em] opacity-80 transition-opacity hover:opacity-100">
+              <a href={l.href} className="group relative text-[11px] font-medium uppercase tracking-[0.2em] opacity-80 hover:opacity-100">
                 {l.label}
-                <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-gold group-hover:w-full" />
               </a>
             </li>
           ))}

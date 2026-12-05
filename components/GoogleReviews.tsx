@@ -1,7 +1,6 @@
 import { MapPin, Navigation, Phone, QrCode, Star } from "lucide-react";
 import { BUSINESS, directionsUrl, fullAddress, mapEmbedUrl } from "@/lib/business-config";
 import { GoogleIcon } from "./Icons";
-import Reveal from "./Reveal";
 
 /**
  * Google reviews + business profile. No reviews, ratings or hours are shown
@@ -10,17 +9,17 @@ import Reveal from "./Reveal";
 export default function GoogleReviews() {
   const { reviewUrl, profileUrl } = BUSINESS.google;
   return (
-    <Reveal as="section" id="reviews" className="grain relative bg-ink py-28 md:py-36">
+    <section id="reviews" className="grain relative bg-ink py-28 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
-        <p className="eyebrow" data-reveal>
+        <p className="eyebrow">
           <span className="h-px w-8 bg-gold" /> Reviews
         </p>
-        <h2 className="section-title mt-6" data-reveal>
+        <h2 className="section-title mt-6">
           Good cuts. <span className="font-serif normal-case italic text-gold">Real confidence.</span>
         </h2>
 
         <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_1fr]">
-          <div className="relative flex flex-col justify-between overflow-hidden border border-cream/10 bg-charcoal p-8 md:p-12" data-reveal>
+          <div className="relative flex flex-col justify-between overflow-hidden border border-cream/10 bg-charcoal p-8 md:p-12">
             <div>
               <div className="flex items-center gap-3">
                 <GoogleIcon className="h-6 w-6" />
@@ -75,7 +74,7 @@ export default function GoogleReviews() {
             </div>
           </div>
 
-          <div className="flex flex-col border border-cream/10 bg-charcoal" data-reveal>
+          <div className="flex flex-col border border-cream/10 bg-charcoal">
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink">
               <iframe
                 title={`Map to ${BUSINESS.name}`}
@@ -120,6 +119,6 @@ export default function GoogleReviews() {
           </div>
         </div>
       </div>
-    </Reveal>
+    </section>
   );
 }

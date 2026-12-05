@@ -5,8 +5,6 @@ import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { BUSINESS, GALLERY } from "@/lib/business-config";
 import { InstagramIcon } from "./Icons";
-import BeforeAfter from "./BeforeAfter";
-import Reveal from "./Reveal";
 
 const FILTERS = ["All", "Fades", "Designs", "Beard", "Classic"] as const;
 
@@ -33,18 +31,18 @@ export default function Gallery() {
   }, [open, go]);
 
   return (
-    <Reveal as="section" id="gallery" className="relative bg-charcoal py-28 md:py-36">
+    <section id="gallery" className="relative bg-charcoal py-28 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow" data-reveal>
+            <p className="eyebrow">
               <span className="h-px w-8 bg-gold" /> Gallery
             </p>
-            <h2 className="section-title mt-6" data-reveal>
+            <h2 className="section-title mt-6">
               The District <span className="font-serif normal-case italic text-gold">standard.</span>
             </h2>
           </div>
-          <div className="flex flex-wrap gap-2" data-reveal role="tablist" aria-label="Filter gallery">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter gallery">
             {FILTERS.map((f) => (
               <button
                 key={f}
@@ -52,7 +50,7 @@ export default function Gallery() {
                 role="tab"
                 aria-selected={filter === f}
                 onClick={() => setFilter(f)}
-                className={`border px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-colors ${
+                className={`border px-4 py-2 text-[11px] uppercase tracking-[0.2em] ${
                   filter === f ? "border-gold bg-gold text-ink" : "border-cream/20 text-cream/70 hover:border-gold hover:text-gold"
                 }`}
               >
@@ -78,36 +76,14 @@ export default function Gallery() {
                 width={g.w}
                 height={g.h}
                 sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
-                className="h-auto w-full transition duration-700 group-hover:scale-[1.04]"
+                className="h-auto w-full"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <span className="absolute bottom-4 left-4 right-4 flex translate-y-3 items-center justify-between text-[11px] uppercase tracking-[0.2em] text-cream opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+              <span className="absolute bottom-3 left-3 flex items-center gap-2 bg-ink/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-cream">
+                <Expand className="h-3.5 w-3.5 text-gold" />
                 {g.category}
-                <Expand className="h-4 w-4 text-gold" />
               </span>
             </button>
           ))}
-        </div>
-
-        {/* before / after */}
-        <div className="mt-20 grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
-          <div data-reveal>
-            <p className="eyebrow">
-              <span className="h-px w-8 bg-gold" /> Before &amp; after
-            </p>
-            <h3 className="mt-5 font-display text-4xl uppercase leading-none text-cream md:text-5xl">
-              Drag to see <span className="font-serif normal-case italic text-gold">the difference.</span>
-            </h3>
-            <p className="mt-5 max-w-md leading-relaxed text-cream/60">
-              Real client before-and-afters arrive once the chairs are filled. Until then, meet our illustrated regular — same guy, sharper.
-            </p>
-            <a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer" className="btn-outline-light mt-8">
-              <InstagramIcon className="h-4 w-4" /> See more on Instagram
-            </a>
-          </div>
-          <div data-reveal>
-            <BeforeAfter />
-          </div>
         </div>
       </div>
 
@@ -149,6 +125,6 @@ export default function Gallery() {
           </button>
         </div>
       )}
-    </Reveal>
+    </section>
   );
 }
