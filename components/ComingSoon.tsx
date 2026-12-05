@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowRight, Check, Lock, MapPin } from "lucide-react";
 import { BUSINESS, fullAddress } from "@/lib/business-config";
 import { InstagramIcon } from "./Icons";
+import BarberLoader from "./BarberLoader";
 
 /** Coming-soon gate: email signup for updates + team access password. */
 export default function ComingSoon() {
@@ -114,6 +115,7 @@ function EmailSignup() {
 function AccessForm() {
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [entering, setEntering] = useState(false);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -126,7 +128,11 @@ function AccessForm() {
       body: JSON.stringify({ password }),
     }).catch(() => null);
     if (res?.ok) {
-      window.location.href = "/";
+      setEntering(true);
+      // let the barber pole spin a moment, then load the full site
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 1800);
       return;
     }
     setBusy(false);
@@ -135,6 +141,7 @@ function AccessForm() {
 
   return (
     <form onSubmit={submit}>
+      {entering && <BarberLoader />}
       <label htmlFor="access-password" className="sr-only">
         Access password
       </label>
