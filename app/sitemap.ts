@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/business-config";
+import { siteLocked } from "@/lib/access";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  if (siteLocked()) return [{ url: `${SITE_URL}/coming-soon`, lastModified: now, changeFrequency: "weekly", priority: 1 }];
   return [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/booking`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },

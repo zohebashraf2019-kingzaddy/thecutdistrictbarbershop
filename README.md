@@ -30,6 +30,12 @@ Then import the repo in Vercel. The framework is detected automatically. Optiona
 | `NEXT_PUBLIC_GA_ID` | Google Analytics 4. Booking funnel events are already wired. |
 | `FORMS_WEBHOOK_URL` | Receives early-access sign-ups and contact messages as JSON (Zapier, Make, Apps Script…). |
 
+## Coming-soon mode
+
+The whole site is behind a coming-soon page (`/coming-soon`) with an email signup and a team-access box.
+Entering the password (default `thecutdistrictbarbershop`, or set `SITE_PASSWORD` in Vercel) unlocks the full site for 30 days in that browser.
+On launch day set `SITE_LOCKED=false` in Vercel and redeploy. Everyone then goes straight to the full site.
+
 ## Where things live
 
 - **`lib/business-config.ts`**: every business detail (phone, email, hours, opening date, Google review link, services, prices, barbers, gallery). `null` means "not confirmed", and the site shows a coming-soon state instead of made-up info.

@@ -2,9 +2,6 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Anton, Inter, Oswald, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import MobileBar from "@/components/MobileBar";
 import { BARBERS, BUSINESS, SERVICES, SITE_URL } from "@/lib/business-config";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
@@ -75,10 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
-        <MobileBar />
+        {children}
         {GA_ID && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />

@@ -15,7 +15,7 @@ export async function POST(req: Request) {
 
   const clean = (v: unknown, max = 2000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
   const payload = {
-    kind: body.kind === "contact" ? "contact" : "opening",
+    kind: body.kind === "contact" ? "contact" : body.kind === "updates" ? "updates" : "opening",
     name: clean(body.name, 120),
     email: clean(body.email, 200),
     phone: clean(body.phone, 40),
@@ -25,8 +25,9 @@ export async function POST(req: Request) {
     source: "thecutdistrictbarbershop website",
   };
 
-  if (!payload.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
-    return NextResponse.json({ ok: false, error: "Name and a valid email are required" }, { status: 422 });
+  const needsName = payload.kind !== "updates";
+  if ((needsName && !payload.name) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+    return NextResponse.json({ ok: false, error: "A valid email is required" }, { status: 422 });
   }
 
   const url = process.env.FORMS_WEBHOOK_URL;
